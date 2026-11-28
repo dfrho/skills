@@ -1,6 +1,10 @@
 ---
 name: chatgpt-ranking-check
 description: Use when someone wants to know if ChatGPT (or other AI search and agents) will pick, read and cite their website; asks why ChatGPT doesn't mention their business; wants a page checked against the leaked ChatGPT ranking stack (freshness, first 200 words, chunks, duplicate URLs, proof pages); or wants an AI-search and agent-readiness audit covering robots.txt AI bots, llms.txt, schema, WebMCP and crawler access.
+license: MIT
+metadata:
+  author: dfrho
+  version: "1.0"
 ---
 
 # ChatGPT Ranking Check

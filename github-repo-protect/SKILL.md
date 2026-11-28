@@ -1,6 +1,10 @@
 ---
 name: github-repo-protect
 description: Protect a GitHub repository's default branch and tidy its basic repo settings using the gh CLI. Use this whenever the user sees GitHub's "Your main branch isn't protected" banner, asks to protect main, block force pushes or branch deletion, add a branch protection rule or ruleset, require pull requests or status checks before merging, or wants a repo to stop being a "template" repository (public but not a public template). Also use it when setting up a new or newly public repo and the user asks for sensible safety defaults, even if they don't say "ruleset" or "branch protection".
+license: MIT
+metadata:
+  author: dfrho
+  version: "1.0"
 ---
 
 # GitHub repo protection

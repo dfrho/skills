@@ -1,6 +1,10 @@
 ---
 name: business-idea-research
 description: "Use this skill whenever a user uploads a business idea research JSON export (e.g. from IdeaBrowser or similar platforms) and wants to analyze, summarize, or build deliverables from it. Triggers include: mentions of 'business idea', 'idea research', 'startup research', 'market analysis JSON', 'IdeaBrowser', 'opportunity score', 'Hormozi analysis', or requests to generate business plans, pitch decks, executive summaries, go-to-market plans, competitive analyses, or value ladders from research data. Also trigger when the user uploads a JSON file containing fields like opportunity_score, hormozi_analysis, execution_plan, value_ladder, competitive_analysis, why_now_analysis, or similar structured business research data — even if they don't name the source. Use this skill any time a user wants to turn structured startup/business research data into actionable documents, visualizations, or strategic analysis."
+license: MIT
+metadata:
+  author: dfrho
+  version: "1.0"
 ---
 
 # Business Idea Research Analyzer

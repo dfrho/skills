@@ -1,6 +1,10 @@
 ---
 name: "vercel-sandbox-agent"
 description: "Run Claude Code or a scripted agent task inside a Vercel Sandbox so unattended work cannot touch local files or credentials. Use when asked to sandbox an agent, run auto mode safely, or set up Vercel Sandbox."
+license: MIT
+metadata:
+  author: dfrho
+  version: "1.0"
 ---
 
 # Vercel Sandbox for coding agents

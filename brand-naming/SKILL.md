@@ -1,6 +1,10 @@
 ---
 name: "brand-naming"
 description: "Run a professional naming process for a company, product, or service: brief, calibration, territories, generation, blind scoring, domain and trademark screening, and feedback rounds."
+license: MIT
+metadata:
+  author: dfrho
+  version: "1.0"
 ---
 
 # Brand Naming

@@ -1,6 +1,10 @@
 ---
 name: project-scaffold
 description: "Scaffold a new coding project with a CLAUDE.md file and standard project structure. Use this skill whenever the user wants to start a new project, initialize a codebase, set up a project directory, or asks for project scaffolding — even if they just say \"start a new project\", \"set up a repo\", \"initialize a project\", \"create project boilerplate\", or \"scaffold this for me\". Always use this skill when the user is beginning a fresh coding project and wants an opinionated starting point. Triggers on \"new project\", \"scaffold\", \"bootstrap project\", \"project setup\", \"initialize codebase\", \"create project structure\", \"start a project\", \"project template\"."
+license: MIT
+metadata:
+  author: dfrho
+  version: "1.0"
 ---
 
 # Project Scaffold Skill

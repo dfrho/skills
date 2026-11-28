@@ -1,6 +1,10 @@
 ---
 name: "php-flaw-checker"
 description: "Check whether a website or server is vulnerable to the PHP2Shell flaws (CVE-2026-109618, CVE-2026-109619). Use when someone asks if their PHP, WordPress, cPanel or Plesk site is patched, vulnerable or compromised."
+license: MIT
+metadata:
+  author: dfrho
+  version: "1.0"
 ---
 
 # PHP Flaw Checker (PHP2Shell)

@@ -1,6 +1,10 @@
 ---
 name: "railway-sandbox"
 description: "Run untrusted or unfamiliar code (repos, scripts, packages, PR branches, agent output) in an isolated Railway Sandbox VM instead of locally. Use whenever code shouldn't touch this machine."
+license: MIT
+metadata:
+  author: dfrho
+  version: "1.0"
 ---
 
 # Railway Sandbox for untrusted code

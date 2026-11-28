@@ -1,6 +1,10 @@
 ---
 name: skill-wizard
 description: "Guide a user through creating and publishing a new Claude SKILL.md file to the team library. Use this skill whenever a user says they want to create a skill, add a skill, write a new skill, document a workflow, or share a prompt as a skill -- even if they say it casually ('I want to add that thing I do with proposals', 'how do I make a skill?', 'save this as a skill'). Also trigger when the user uploads or pastes a raw prompt and asks to turn it into a skill, or when they describe a repetitive Claude workflow they want to capture. The wizard interviews the user, generates a complete SKILL.md draft, runs a quick validation test, and posts the skill to the team library."
+license: MIT
+metadata:
+  author: dfrho
+  version: "1.0"
 ---
 
 # Skill Wizard

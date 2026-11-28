@@ -1,6 +1,10 @@
 ---
 name: "linkedin-post-writer"
 description: "Write LinkedIn posts in David Rhodes's voice from approved ideas, research, notes, links, or an X post. Use whenever David asks for a LinkedIn post, hooks, a rewrite for LinkedIn, or to turn an idea or research into a post."
+license: MIT
+metadata:
+  author: dfrho
+  version: "1.0"
 ---
 
 # LinkedIn Post Writer

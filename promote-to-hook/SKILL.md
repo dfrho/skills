@@ -1,6 +1,10 @@
 ---
 name: "promote-to-hook"
 description: "Turn a one-off edit rule into a Claude Code hook. Use when the user asks for an edit and says it should happen every time (always, from now on, whenever), or the same manual step keeps recurring."
+license: MIT
+metadata:
+  author: dfrho
+  version: "1.0"
 ---
 
 # Promote a one-off rule to a hook

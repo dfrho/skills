@@ -1,6 +1,10 @@
 ---
 name: "google-ai-prep"
 description: "Audit a website (live URL or local repo) against Google's guidance for AI Overviews and AI Mode, and produce an editable doc of before/after changes with rationale and an approval checkbox for each. Use for any request to get a site ready for, cited in, or showing up in Google's AI answers."
+license: MIT
+metadata:
+  author: dfrho
+  version: "1.0"
 ---
 
 # Google AI Prep

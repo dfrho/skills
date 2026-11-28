@@ -1,6 +1,10 @@
 ---
 name: "code-prompting"
 description: "Use when writing, rewriting, or simplifying a prompt, task brief, CLAUDE.md, or skill instructions for Claude, especially coding work, so they stay short, context-rich, and verifiable."
+license: MIT
+metadata:
+  author: dfrho
+  version: "1.0"
 ---
 
 # Code Prompting

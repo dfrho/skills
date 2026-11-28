@@ -1,6 +1,10 @@
 ---
 name: product-structured-data
 description: "Generate a complete, Google-compliant JSON-LD structured data script for an ecommerce product detail page (PDP), or diagnose what is blocking compliance. Use this skill whenever a user asks to generate product schema, product structured data, JSON-LD for a product page, rich results markup, Product snippet markup, merchant listing markup, or schema.org product data -- even if they phrase it casually ('can you write the schema for this product', 'help me get rich results on my PDPs', 'build me the JSON-LD for this', 'why is my product schema failing the rich results test'). Also trigger when the user pastes a PDP URL, HTML snippet, or catalog data export and asks to generate or fix structured data. The skill maps available catalog fields to schema.org properties, generates a ready-to-paste script, and produces a prioritized fix list for any missing required or high-value recommended properties."
+license: MIT
+metadata:
+  author: dfrho
+  version: "1.0"
 ---
 
 # Product Structured Data Generator

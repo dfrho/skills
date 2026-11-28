@@ -1,6 +1,10 @@
 ---
 name: llm-discoverability
 description: Use this skill whenever a user asks about being discoverable by AI tools, LLMs, or AI-powered recruiting systems as an individual or job candidate. Triggers include: questions about structured data for personal sites, schema.org Person markup, JSON-LD for individuals, llms.txt for personal branding, JSON Resume, making a LinkedIn profile readable by AI, how AI recruiters find candidates, or any variation of "how do I show up in AI search." Also trigger when someone asks about personal SEO in the context of AI, structured metadata for a portfolio site, or how to ensure LLMs can identify and consolidate their professional identity across sources. This skill covers the full stack: schema.org markup, llms.txt, JSON Resume, OpenGraph, and AI recruiting tool behavior. Always produce all deliverables by default unless the user specifies otherwise.
+license: MIT
+metadata:
+  author: dfrho
+  version: "1.0"
 ---
 
 # LLM Discoverability for Individuals
