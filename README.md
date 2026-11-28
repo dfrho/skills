@@ -8,6 +8,7 @@ Agent skills by David Rhodes. Each folder is one skill in the open
 
 | Skill | What it does |
 |---|---|
+| [autonomy-guardrails](autonomy-guardrails/) | Picks the right AI agent autonomy level for a Claude Code project, then installs the matching hooks, settings, vetted skills and CLAUDE.md checkpoints. [Eval results](autonomy-guardrails/eval-review.pdf). |
 | [brand-naming](brand-naming/) | Runs a professional naming process for a company, product, or service: brief, territories, generation, blind scoring, domain and trademark screening. |
 | [business-idea-research](business-idea-research/) | Turns a structured business idea research export (JSON) into analysis, plans, and other deliverables. |
 | [chatgpt-ranking-check](chatgpt-ranking-check/) | Audits a website for whether ChatGPT and other AI search tools and agents can find, read, and cite it. |
@@ -43,8 +44,8 @@ your repository.
 
 ## Notes
 
-- Most skills are tool-agnostic. `promote-to-hook` and `code-prompting` are
-  written for Claude Code specifically.
+- Most skills are tool-agnostic. `promote-to-hook`, `code-prompting` and
+  `autonomy-guardrails` are written for Claude Code specifically.
 - `skill-wizard` refers to a team library API that is not included here; adapt
   the publish step to wherever your team keeps skills.
 
