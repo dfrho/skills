@@ -10,7 +10,6 @@ Agent skills by David Rhodes. Each folder is one skill in the open
 |---|---|
 | [autonomy-guardrails](autonomy-guardrails/) | Picks the right AI agent autonomy level for a Claude Code project, then installs the matching hooks, settings, vetted skills and CLAUDE.md checkpoints. [Eval results](autonomy-guardrails/eval-review.pdf). |
 | [brand-naming](brand-naming/) | Runs a professional naming process for a company, product, or service: brief, territories, generation, blind scoring, domain and trademark screening. |
-| [business-idea-research](business-idea-research/) | Turns a structured business idea research export (JSON) into analysis, plans, and other deliverables. |
 | [chatgpt-ranking-check](chatgpt-ranking-check/) | Audits a website for whether ChatGPT and other AI search tools and agents can find, read, and cite it. |
 | [code-prompting](code-prompting/) | Writes or tightens prompts, task briefs, and instruction files for coding agents so they stay short and verifiable. |
 | [github-repo-protect](github-repo-protect/) | Protects a GitHub repository's default branch and tidies basic repo settings with the `gh` CLI. |
