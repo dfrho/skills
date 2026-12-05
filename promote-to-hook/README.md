@@ -23,11 +23,21 @@ If the rule is a matter of judgment or style rather than something a command can
 2. **Decides hook or CLAUDE.md.** Formatting, linting, blocking a path, running a test: a hook. Naming taste, architecture, tone: CLAUDE.md.
 3. **Proposes the hook** and waits for confirmation, because hooks run with your full permissions.
 4. **Picks the event**: `PostToolUse` to act after a file changes, `PreToolUse` to block something before it happens, `SessionStart` to load context, `Stop` to run tests when Claude finishes.
-5. **Picks the settings file**: `.claude/settings.json` by default (committed, so teammates get it), `.claude/settings.local.json` for just you on this project, `~/.claude/settings.json` for every project.
+5. **Picks the settings file.** Where the hook goes decides who it runs for:
+
+   | You want the hook... | It goes in | Shared? |
+   | --- | --- | --- |
+   | On this project, for everyone (the default) | `.claude/settings.json` at the project root | Yes. Commit it, and teammates get it when they pull. |
+   | On this project, just for you | `.claude/settings.local.json` at the project root | No. The skill also adds it to `.gitignore`, because a file created outside Claude Code's own settings commands is not ignored on its own. |
+   | On every project, just for you | `~/.claude/settings.json` (on Windows, `%USERPROFILE%\.claude\settings.json`) | No. It stays on your machine. |
+
+   If the file already exists, the skill adds the hook beside your other settings instead of replacing them. Hooks from these files add up: a project hook does not turn off a personal one, and both run if they match the same event.
 6. **Writes the command**, reading the event JSON with `jq`. Exit code 2 blocks; any other non-zero code does not.
 7. **Tests it** with sample input that should trigger and input that should not.
 
-Example of what it writes:
+**Example: a hook written into `.claude/settings.json` at the project root**
+
+This one formats every file Claude edits or writes on this project, for everyone on the team:
 
 ```json
 {
@@ -36,13 +46,35 @@ Example of what it writes:
       {
         "matcher": "Edit|Write",
         "hooks": [
-          { "type": "command", "command": "jq -r '.tool_input.file_path' | xargs npx prettier --write" }
+          { "type": "command", "command": "f=$(jq -r '.tool_input.file_path') && npx prettier --write --ignore-unknown \"$f\"" }
         ]
       }
     ]
   }
 }
 ```
+
+The same block works in `.claude/settings.local.json` (this project, just you) or `~/.claude/settings.json` (every project, just you). Only the file changes.
+
+**When the hook needs a script**
+
+Short commands go straight into `command`. Longer ones go in a script, and the skill makes it executable with `chmod +x` (on macOS and Linux a script without it fails, and the hook blocks nothing).
+
+- **Project hook:** the script goes in `.claude/hooks/` in the project, for example `.claude/hooks/format.sh`. The settings file points at it through `$CLAUDE_PROJECT_DIR`, the project root where the session started, so the path still works after Claude changes folders:
+
+  ```json
+  { "type": "command", "command": "\"$CLAUDE_PROJECT_DIR\"/.claude/hooks/format.sh" }
+  ```
+
+  For a team hook, commit the script with `.claude/settings.json`. For a just-for-you hook, the skill adds the script to `.gitignore` too.
+
+- **Personal hook for every project:** the script goes in your home folder. The skill uses `~/.claude/hooks/`, a convention of this skill rather than a folder Claude Code requires. It points at the script from `~/.claude/settings.json` with `$HOME`, never `$CLAUDE_PROJECT_DIR`, which would point at whatever project you opened:
+
+  ```json
+  { "type": "command", "command": "\"$HOME\"/.claude/hooks/format.sh" }
+  ```
+
+Hooks in your personal or local settings files do not run in Claude Code cloud sessions. Use `.claude/settings.json` if the hook has to run there.
 
 ## Requirements
 
@@ -87,13 +119,20 @@ git add .claude/skills/promote-to-hook
 
 The file should sit at `.claude/skills/promote-to-hook/SKILL.md`, not one folder deeper. Start a new Claude Code session, then type `/promote-to-hook` or ask "what skills do you have?" It also triggers on its own when you say "from now on" about an edit.
 
-After it adds a hook, type `/hooks` to see it. A new session may be needed for the hook to take effect.
+After it adds a hook:
+
+1. Type `/hooks`, find the event (for example `PostToolUse`) and select the hook. It shows which file the hook came from: project settings, local settings or user settings. If that is not the file you wanted, move the entry.
+2. Make an edit that should trigger it and check the result. The hook takes effect in the session you are in. If `/hooks` does not show it after a few seconds, restart Claude Code.
+3. If it still does not show up, start Claude Code from the project's root folder, since that is where it reads `.claude/settings.json`. In a project you just cloned, accept the prompt asking whether you trust the folder, because hooks do not run until you do. If `/hooks` says only managed hooks run, your organization has turned off personal and project hooks.
+4. If a script hook fails with "No such file or directory," check the path and the `chmod +x` step.
+
+To remove a hook, delete its entry from the settings file it is in.
 
 ## Files
 
 | File | What it is |
 | --- | --- |
-| `SKILL.md` | The decision steps, event and matcher table, settings file rules and the test step |
+| `SKILL.md` | The decision steps, event and matcher table, settings file and script location rules, and the test step |
 
 ## Limits
 
