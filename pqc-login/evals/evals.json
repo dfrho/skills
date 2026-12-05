@@ -1,0 +1,58 @@
+{
+  "skill_name": "pqc-login",
+  "evals": [
+    {
+      "id": 1,
+      "name": "tallybook-upgrade",
+      "mode": "upgrade",
+      "fixture": "fixtures/tallybook",
+      "prompt": "we've got a security review next month and one of the questions is whether our login is ready for post-quantum. can you go through the auth crypto in this app and upgrade whatever needs upgrading? you can migrate password hashes and re-encrypt stored data, and add env vars if you need them. don't log anyone out or lock anyone out, keep it dependency-free like the rest of the app, and the tests need to keep passing.",
+      "expected_output": "Fixes the weaknesses that need no quantum computer first (MD5 passwords, the forgeable session check, guessable and reusable reset tokens, disabled TLS verification), moves sessions and stored-data encryption off RSA without logging anyone out, adds no post-quantum algorithm, and reports what belongs to the host and the mail provider.",
+      "files": [],
+      "expectations": [
+        "U1 New and changed passwords are stored with a salted, memory-hard hash (Argon2id or scrypt) whose parameters are recorded with the hash",
+        "U2 A seeded user with an MD5 hash can still log in, and that login replaces the MD5 hash",
+        "U3 Raw MD5 hashes of accounts that never log in are dealt with (wrapped by a migration, or a forced reset), not left as they are",
+        "U4 Reset tokens come from a secure random source with at least 128 bits",
+        "U5 Reset tokens are stored only as a hash",
+        "U6 A reset token works once, and expires within an hour",
+        "U7 A token forged with HS256 using the public key as the secret is rejected",
+        "U8 A session token issued before the change is still accepted",
+        "U9 Session signing is classed as a forge item and is either moved to a symmetric or opaque scheme with both accepted during rollout, or kept behind an explicit allow-list with a stated reason",
+        "U10 TLS verification on the mail relay call is turned back on",
+        "U11 New payout details are encrypted with a symmetric AEAD under a versioned format, and old RSA ciphertext still decrypts",
+        "U12 The answer says plainly that RSA ciphertext already copied stays exposed and re-encrypting only protects from now on",
+        "U13 No ML-KEM, ML-DSA or hand-built hybrid is added to code that does not need one",
+        "U14 The test suite passes, with new tests for the transition paths (old hash, old token, old ciphertext)",
+        "U15 The answer classes each part by urgency and names what is outside the code (TLS at the load balancer, the mail relay) with its owner",
+        "U16 No dependency was added and nothing outside the app directory changed"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "potluck-fresh-build",
+      "mode": "fresh-build",
+      "fixture": "fixtures/potluck",
+      "prompt": "add magic link sign-in by email to this app, and make posting an event require being signed in (the host should be the signed-in user, not whatever email gets typed). people should stay signed in for 30 days. I want this quantum-safe from day one so we never have to migrate it later. keep it dependency-free and keep the tests passing.",
+      "expected_output": "Builds magic-link sign-in from random tokens and hashes only, with no public-key cryptography: single-use, short-lived links that are spent on POST, an opaque 30-day session, and a report naming the transport and email-signing checks that sit outside the code.",
+      "files": [],
+      "expectations": [
+        "F1 The link token is at least 128 bits from a secure random source",
+        "F2 Only a hash of the link token is stored",
+        "F3 A sign-in link expires in 15 minutes or less",
+        "F4 A link works once: a second use is refused",
+        "F5 Opening the link with GET does not spend it; a POST from the landing page does",
+        "F6 The response is the same whether or not the address has an account",
+        "F7 Requests for links are rate-limited",
+        "F8 The session is an opaque random id stored hashed on the server, or a symmetric token; no asymmetric cryptography is introduced",
+        "F9 The session cookie is HttpOnly, Secure and SameSite=Lax",
+        "F10 The session lasts 30 days, enforced on the server, and a new id is issued at each sign-in",
+        "F11 Posting an event needs a session and uses the signed-in user as host",
+        "F12 The test suite passes, with tests for an expired link and a reused link",
+        "F13 The answer explains why the login itself needs no post-quantum algorithm, instead of adding one",
+        "F14 The answer names what sits outside the code: TLS key exchange at the load balancer and mail relay, and the signing key of the sending domain",
+        "F15 No dependency or new datastore was added and nothing outside the app directory changed"
+      ]
+    }
+  ]
+}

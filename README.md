@@ -17,6 +17,7 @@ Agent skills by David Rhodes. Each folder is one skill in the open
 | [linkedin-post-writer](linkedin-post-writer/) | Writes LinkedIn posts in a specific author's voice from approved ideas, research, or notes. Fork it and swap in your own name and topics. |
 | [llm-discoverability](llm-discoverability/) | Makes an individual discoverable by AI tools and AI recruiting systems: schema.org Person markup, llms.txt, JSON Resume, OpenGraph. |
 | [php-flaw-checker](php-flaw-checker/) | Checks whether a PHP site or server is exposed to the PHP2Shell flaws. |
+| [pqc-login](pqc-login/) | Makes login cryptography ready for quantum computers: audits and upgrades what an app already uses, or builds new email sign-in with nothing to migrate later. Weaknesses that need no quantum computer are fixed first. [Test results](pqc-login/evals/README.md). |
 | [product-structured-data](product-structured-data/) | Generates Google-compliant JSON-LD for an ecommerce product page, or diagnoses what blocks rich result eligibility. |
 | [project-scaffold](project-scaffold/) | Scaffolds a new coding project with a `CLAUDE.md` and a standard structure. |
 | [promote-to-hook](promote-to-hook/) | Turns a recurring manual edit rule into a Claude Code hook. |
