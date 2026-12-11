@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: live-url-full-rules
+expected_outcome: |
+  Fetches the page with extract_design.py (or the browser capture if fetching is blocked), then delivers
+  DESIGN_RULES.md, design-tokens.json and style-guide.html with measured values, a dark-theme palette,
+  the fonts actually loaded, and a voice section with quotes. Confidence notes say what could not be measured.
