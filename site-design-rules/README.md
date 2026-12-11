@@ -22,12 +22,54 @@ There are three ways to get the measurements, and the skill picks the best one a
 
 Combining 1 and 2 gives the most complete picture.
 
+## Requirements
+
+- Python 3.8 or later. No packages to install; the scripts use only the standard library.
+- For live fetching: internet access from the shell (Claude Code on your machine has this; some sandboxes do not).
+- For the browser route: a browser tool that can run JavaScript in the page (Claude in Chrome, the Claude desktop app's built-in browser, or DevTools by hand).
+
 ## Install
 
-- **Claude apps (claude.ai, desktop, mobile):** upload the packaged `site-design-rules.skill` file wherever you manage skills (Settings, Capabilities, Skills), if your organization allows custom skills.
-- **Claude Code:** unzip into `~/.claude/skills/site-design-rules/` (personal) or `.claude/skills/site-design-rules/` in a project.
+The skill is the folder. Copy the whole `site-design-rules/` folder, with `SKILL.md` at its top level, to one of these places.
 
-Requirements: Python 3.8 or later. No packages to install; the scripts use only the standard library.
+**Claude Code, for you on every project**
+
+macOS and Linux:
+
+```bash
+git clone https://github.com/dfrho/skills.git
+mkdir -p ~/.claude/skills
+cp -R skills/site-design-rules ~/.claude/skills/
+```
+
+Windows (PowerShell):
+
+```powershell
+git clone https://github.com/dfrho/skills.git
+New-Item -ItemType Directory -Force "$env:USERPROFILE\.claude\skills"
+Copy-Item -Recurse skills\site-design-rules "$env:USERPROFILE\.claude\skills\"
+```
+
+The `.claude` folder is hidden. To open it, run `open ~/.claude/skills` on macOS (or press Cmd+Shift+. in Finder), `xdg-open ~/.claude/skills` on Linux, or `explorer "$env:USERPROFILE\.claude\skills"` on Windows (or turn on View, Show, Hidden items in File Explorer).
+
+**Claude Code, for one project, shared with your team through git**
+
+From the project's root folder:
+
+```bash
+mkdir -p .claude/skills
+cp -R /path/to/skills/site-design-rules .claude/skills/
+git add .claude/skills/site-design-rules
+```
+
+**Check it worked**
+
+The file should sit at `.claude/skills/site-design-rules/SKILL.md`, not one folder deeper. Start a new Claude Code session, then type `/site-design-rules` or ask "what skills do you have?" Run `python3 ~/.claude/skills/site-design-rules/scripts/extract_design.py --help` (or the project path) to confirm Python can run the scripts.
+
+**Other tools**
+
+- Claude apps (claude.ai, desktop, mobile): zip the `site-design-rules/` folder and upload it under Skills in settings, if your organization allows custom skills.
+- Codex and ChatGPT desktop: copy the folder into `.agents/skills/` in your repository. The tool must be able to run Python 3.
 
 ## Use
 
