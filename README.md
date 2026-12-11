@@ -22,6 +22,7 @@ Agent skills by David Rhodes. Each folder is one skill in the open
 | [project-scaffold](project-scaffold/) | Scaffolds a new coding project with a `CLAUDE.md` and a standard structure. |
 | [promote-to-hook](promote-to-hook/) | Turns a recurring manual edit rule into a Claude Code hook. |
 | [railway-sandbox](railway-sandbox/) | Runs untrusted or unfamiliar code in an isolated Railway Sandbox VM instead of locally. |
+| [site-design-rules](site-design-rules/) | Reverse-engineers a website's design system and brand voice from its home page: fonts, palette, type scale, spacing, layout, buttons and tone. Produces a rules document, design tokens and a visual style guide. |
 | [skill-wizard](skill-wizard/) | Walks a user through writing, testing, and publishing a new skill to a team library. |
 | [vercel-sandbox-agent](vercel-sandbox-agent/) | Runs a coding agent inside a Vercel Sandbox so unattended work cannot touch local files or credentials. |
 

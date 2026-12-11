@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: voice-for-copywriter
+expected_outcome: |
+  Measures the page, then gives a practical voice section (traits with quotes, mechanics, CTA patterns,
+  Do/Avoid, two rewrites) plus the core palette (yellow #ffe01b CTA, dark #231e15 text) and fonts
+  (Means serif headings, a sans for body), with commercial fonts flagged and free substitutes named.

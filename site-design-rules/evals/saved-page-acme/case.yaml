@@ -1,0 +1,9 @@
+schema_version: "1.1"
+name: saved-page-acme
+expected_outcome: |
+  Runs the extractor on the saved page, then writes DESIGN_RULES.md, design-tokens.json and a style guide.
+  Identifies #0b5fff as the primary/brand color (from --brand, the theme-color meta and button backgrounds),
+  Fraunces 600 for headings and Inter for body, an 8px spacing system, a 1200px container, pill (999px)
+  buttons, a sticky header, and a direct second-person voice.
+context:
+  scaffold_script: place-files.sh
