@@ -256,4 +256,5 @@ If you ran a tool like `npm create vite` or `poetry new`, note that and list wha
 - If the user provides a CLAUDE.md already or says "use my own CLAUDE.md", skip Step 3.
 - If the user asks for a monorepo or multi-package structure, create a root `CLAUDE.md` and stub `packages/` directories, then ask if they want per-package scaffolding.
 - Stack config files (e.g. `tsconfig.json`, `pyproject.toml`) should use sensible defaults, but note they may need adjustment.
+- Next.js 16 or later: if the global CSS sets `scroll-behavior: smooth`, add `data-scroll-behavior="smooth"` to `<html>` in the root layout. Without it, the scroll reset on a route change animates and pages can open part way down, under a sticky header.
 - Never attempt to create a GitHub repo on the user's behalf via the GitHub API or CLI. The repo must already exist. If the user asks you to create one, direct them to do it at github.com/new first.
