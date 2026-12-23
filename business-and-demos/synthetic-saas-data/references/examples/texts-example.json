@@ -1,0 +1,27 @@
+{
+  "tickets": {
+    "bug": [
+      ["Funnel chart shows zero conversions", "Our signup funnel shows 0% conversion since Tuesday, but we can see signups in the database."],
+      ["AI insights panel is blank", "The new insights panel loads but never shows any cards for our workspace."],
+      ["Date filter resets on refresh", "Every time I refresh the dashboard the date range jumps back to the last 7 days."]
+    ],
+    "how_to": [
+      ["Sharing a dashboard with leadership", "How do I share a read-only dashboard with execs who don't have seats?"],
+      ["Tracking a custom event", "We want to track when users export a report. What's the right way to send that event?"],
+      ["Comparing two cohorts", "Is there a way to compare retention for users who signed up before and after our redesign?"]
+    ],
+    "billing": [
+      ["Price change on renewal", "Our Starter renewal went up. Can you explain the new pricing and whether we're grandfathered?"],
+      ["Annual vs monthly", "What's the discount if we switch from monthly to annual billing?"]
+    ],
+    "feature_request": [
+      ["Request: scheduled Slack digests", "A weekly digest of our key metrics in Slack would save us a lot of clicking."],
+      ["Request: more granular roles", "We need a role that can view dashboards but not edit them."]
+    ]
+  },
+  "nps": {
+    "promoter": ["Our product team checks it every morning.", "The funnels finally made our activation problem obvious."],
+    "passive": ["Useful, but setup took longer than expected.", "Good dashboards; the price increase stung a bit."],
+    "detractor": ["The new pricing doesn't make sense for a team our size.", "Too much setup before we saw any value."]
+  }
+}

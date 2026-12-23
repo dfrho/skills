@@ -1,0 +1,24 @@
+{
+  "level": "{2|3|3L|6|7}",
+  "test_command": "{e.g. npm test}",
+  "test_timeout_seconds": 600,
+  "test_before_commit": false,
+  "formatters": {
+    ".ts": "npx prettier --write {file}",
+    ".tsx": "npx prettier --write {file}",
+    ".py": "ruff format {file}"
+  },
+  "secret_paths": ["~/.ssh/**", "~/.aws/**", "~/.gnupg/**", "~/.config/gh/**", ".env", ".env.*", "**/*.pem", "**/*.key", "**/credentials*"],
+  "secret_path_exceptions": [".env.example", ".env.sample"],
+  "never_edit_paths": ["dist/**", "build/**", "**/*.gen.*", "{lockfiles and other generated files found}"],
+  "high_risk_paths": ["{auth/**, billing/**, migrations/** found in inventory}"],
+  "protected_branches": ["main", "master", "{release or deploy branches found}"],
+  "blocked_commands": [
+    {"pattern": "\\bgit\\s+push\\b[^;&|]*\\b(main|master)\\b", "reason": "Never push to main; open a PR."},
+    {"pattern": "\\bgit\\s+push\\b[^;&|]*(--force\\b|\\s-f\\b)", "reason": "Force push rewrites shared history."},
+    {"pattern": "\\bgit\\s+reset\\s+--hard\\b", "reason": "Discards work; use a new commit or jj undo."},
+    {"pattern": "\\brm\\s+-[a-zA-Z]*r[a-zA-Z]*\\s+(/|~|\\$HOME)(\\s|/?$)", "reason": "Recursive delete of root or home."},
+    {"pattern": "(~|\\$HOME|/Users/[^/]+|/home/[^/]+)/\\.(ssh|aws|gnupg|config/gh)\\b", "reason": "Credential folders are off limits; secrets are injected at runtime."},
+    {"pattern": "\\b(cat|less|more|head|tail|cp|base64|xxd)\\s+[^|;&]*\\.env(?!\\.(example|sample))\\b", "reason": "Don't read .env files; ask for a scoped token instead."}
+  ]
+}
