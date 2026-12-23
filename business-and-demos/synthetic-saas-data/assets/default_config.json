@@ -1,0 +1,28 @@
+{
+  "seed": 42,
+  "n_accounts": 200,
+  "activity_window_days": 90,
+  "signup_window_days": [14, 720],
+  "email_domain": "{slug}.example",
+  "plans": {
+    "Starter": {"weight": 0.6, "price": 49, "pricing": "flat", "seats": [1, 5]},
+    "Growth": {"weight": 0.3, "price": 29, "pricing": "per_seat", "seats": [5, 25]},
+    "Enterprise": {"weight": 0.1, "price": 45, "pricing": "per_seat", "seats": [25, 120]}
+  },
+  "regions": {"NA": 0.55, "EMEA": 0.3, "APAC": 0.15},
+  "industries": ["Software", "Retail", "Healthcare", "Financial Services", "Media", "Logistics"],
+  "seat_activation": [0.6, 1.0],
+  "max_users_per_account": 60,
+  "power_user_share": 0.15,
+  "logins_per_week": 3.0,
+  "features": {
+    "dashboards": {"adoption": 0.5},
+    "reports": {"adoption": 0.3},
+    "integrations": {"adoption": 0.1}
+  },
+  "base_churn_rate": 0.08,
+  "tickets_per_account_per_month": 0.6,
+  "ticket_categories": {"bug": 3, "how_to": 4, "billing": 1, "feature_request": 2},
+  "nps_response_rate": 0.6,
+  "stories": []
+}

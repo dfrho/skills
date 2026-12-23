@@ -1,0 +1,27 @@
+{
+  "seed": 7,
+  "n_accounts": 300,
+  "activity_window_days": 120,
+  "signup_window_days": [14, 900],
+  "email_domain": "{slug}.example",
+  "plans": {
+    "Starter": {"weight": 0.55, "price": 59, "pricing": "flat", "seats": [1, 5]},
+    "Pro": {"weight": 0.35, "price": 35, "pricing": "per_seat", "seats": [5, 30]},
+    "Enterprise": {"weight": 0.10, "price": 55, "pricing": "per_seat", "seats": [30, 150]}
+  },
+  "regions": {"NA": 0.6, "EMEA": 0.3, "APAC": 0.1},
+  "industries": ["Retail", "Software", "Media", "Consumer Goods"],
+  "logins_per_week": 2.5,
+  "features": {
+    "dashboards": {"adoption": 0.55},
+    "funnels": {"adoption": 0.25},
+    "ai_insights": {"adoption": 0.05, "launched_days_ago": 45, "adoption_after_launch": 0.35}
+  },
+  "base_churn_rate": 0.06,
+  "tickets_per_account_per_month": 0.5,
+  "stories": [
+    {"type": "hero_account", "company": "Bluefin Outfitters", "plan": "Enterprise", "seats": 80, "signup_days_ago": 540},
+    {"type": "churn_cohort", "label": "starter_price_change", "filter": {"plan": "Starter", "signup_days_ago": [60, 240]}, "churn_rate": 0.35},
+    {"type": "expansion", "label": "pro_expansion", "plans": ["Pro"], "share": 0.15, "growth": 1.6}
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "name": "agent-sandbox",
+  "image": "mcr.microsoft.com/devcontainers/{javascript-node|python|go|rust}:latest",
+  "postCreateCommand": "npm install -g @anthropic-ai/claude-code",
+  "containerEnv": {"GUARDRAILS_SANDBOX": "1"},
+  "remoteUser": "vscode"
+}
